@@ -1,0 +1,8 @@
+* text=auto
+*.cmd text eol=crlf
+*.cs text eol=crlf
+*.woff2 binary
+*.webp binary
+*.bin binary
+/vendor/*.js -text
+/vendor/*.mjs -text

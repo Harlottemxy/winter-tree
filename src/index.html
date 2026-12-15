@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030c23">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>圣诞快乐，亲爱的 ✨ 我们的圣诞树</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src blob:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<!-- STYLE -->
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="photos" viewBox="0 0 24 24"><rect x="5" y="4" width="16" height="15" rx="2"/><path d="M2 8v11q0 3 3 3h12M5 15l4-4 4 4 3-3 5 5"/><circle cx="15.5" cy="8.5" r="1.3"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="16" rx="3" ry="2.4"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M9 12V5a1.6 1.6 0 0 1 3.2 0v6-1a1.55 1.55 0 0 1 3.1 0v2-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v2q0 4-3 7h-8L4 15q-1-2.5 1.6-2.6L9 15zM5.5 8a5.5 5.5 0 1 1 10-2"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5l6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol>
+</defs></svg>
+<main id="world">
+  <canvas id="snow"></canvas>
+  <header><h1>Merry Christmas</h1><p><i></i>把我们的回忆，挂满圣诞树<i></i></p></header>
+  <div id="stage">
+    <div id="tree"><canvas id="pine"></canvas><div id="nodes" hidden></div></div>
+  </div>
+  <div id="notice" hidden role="status"></div>
+  <button id="album" hidden aria-label="回忆相册" class="glass" disabled><svg><use href="#photos"/></svg>回忆相册</button>
+  <button id="music" class="glass round" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><svg><use href="#note"/></svg></button>
+  <footer><span><svg><use href="#hand"/></svg><span id="dwell">拖动旋转</span></span><b></b><span><svg><use href="#magnify"/></svg><span id="zoomHint">点击或滚轮放大看照片</span></span></footer>
+  <div class="glass" id="zoom"><button id="less" aria-label="缩小">−</button><button id="scale" title="复位" aria-label="复位">100%</button><button id="more" aria-label="放大">+</button></div>
+<div id="songStatus" role="status" hidden></div></main>
+<div id="gestureUI">
+<button id="handsBtn" class="glass" aria-pressed="false"><svg><use href="#hand"/></svg><span>隔空手势</span></button>
+<aside id="guide" hidden>
+<strong>隔空手势</strong><p>张开手掌放大树，移动食指选照片。拇指和食指捏合打开，向左或向上挥看下一张，向右或向下挥看上一张。握拳返回。</p>
+<small>使用前置摄像头，仅在本机识别，不上传画面。</small>
+<div><button id="dismiss">取消</button><button class="glass" id="enable">开启摄像头</button></div>
+</aside>
+<video muted playsinline webkit-playsinline id="camera" hidden></video>
+<div id="feedback" role="status" hidden></div><div id="cursor" hidden></div>
+</div>
+<section id="modal" role="dialog" aria-modal="true" aria-label="回忆相册" hidden>
+<button id="close" class="glass round" aria-label="关闭"><svg><use href="#cross"/></svg></button>
+<div id="collection" hidden><h2>回忆相册</h2><div id="grid"></div></div>
+<div id="viewer" hidden>
+<figure><div id="frame"><img id="photo" alt=""><span id="loading"></span></div>
+<figcaption><strong id="caption"></strong><small id="count"></small></figcaption></figure>
+<button id="prev" class="glass round" aria-label="上一张"><svg><use href="#chevron"/></svg></button>
+<button id="next" class="glass round" aria-label="下一张"><svg><use href="#chevron"/></svg></button>
+</div>
+</section>
+<!-- BUNDLE -->
+</body></html>
